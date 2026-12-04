@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to get your Physicl key for Packshoter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Оформление — как у описания Packshoter (../overview/): палитра, шрифты, шапка с
+   переключателем языков, врезки, таблицы, скриншоты. Тёмная тема — по настройке системы. */
+:root{
+  --ground:#f7f5f2; --surface:#ffffff; --surface-2:#f1ede7; --sunken:#ebe6de;
+  --ink:#1b1a18; --ink-soft:#413d38; --muted:#6b655c; --line:#ded8cf; --line-soft:#eae4db;
+  --accent:#b76e00; --accent-ink:#8a5400; --accent-soft:#fdf1dd;
+  --blue:#3c6f9f; --bad:#a34036;
+  --shadow:0 1px 2px rgba(27,26,24,.05), 0 8px 24px -16px rgba(27,26,24,.25);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#191817; --surface:#232323; --surface-2:#2b2a28; --sunken:#1f1e1c;
+    --ink:#eae6e0; --ink-soft:#c9c4bc; --muted:#948d84; --line:#3a3835; --line-soft:#302f2c;
+    --accent:#ffaa00; --accent-ink:#ffc04d; --accent-soft:#33260c;
+    --blue:#6496c8; --bad:#e07c6c;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -20px rgba(0,0,0,.8);
+  }
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  font-size:16px; line-height:1.62; letter-spacing:-.003em;
+}
+
+/* Шапка с переключателем языков — как в ../overview/ */
+.top{
+  position:sticky; top:0; z-index:20;
+  background:color-mix(in srgb, var(--ground) 88%, transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+}
+.top-in{max-width:820px; margin:0 auto; padding:10px 20px; display:flex; gap:16px; align-items:center; justify-content:space-between}
+.brand{display:flex; align-items:baseline; gap:10px; min-width:0}
+.brand b{font-family:"IBM Plex Sans Condensed",sans-serif; font-size:19px; letter-spacing:.01em}
+.brand span{font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.langs{display:flex; gap:2px; background:var(--surface-2); border:1px solid var(--line); border-radius:7px; padding:2px}
+.langs button{
+  font:500 12px/1 "IBM Plex Mono",monospace; letter-spacing:.06em; text-transform:uppercase;
+  background:transparent; color:var(--muted); border:0; border-radius:5px; padding:7px 11px; cursor:pointer;
+}
+.langs button[aria-pressed="true"]{background:var(--surface); color:var(--ink); box-shadow:var(--shadow)}
+.langs button:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+main{max-width:820px; margin:0 auto; padding:40px 20px 72px}
+h1,h2{font-family:"IBM Plex Sans Condensed","IBM Plex Sans","Segoe UI",sans-serif; font-weight:600; text-wrap:balance}
+h1{font-size:clamp(26px,4vw,34px); line-height:1.15; letter-spacing:-.015em; margin:0 0 8px}
+h2{font-size:clamp(22px,3vw,27px); line-height:1.2; letter-spacing:-.01em; margin:52px 0 14px; padding-top:28px; border-top:1px solid var(--line-soft); scroll-margin-top:64px}
+p{margin:0 0 12px}
+ol,ul{margin:0 0 16px; padding-left:24px}
+li{margin:0 0 8px}
+li::marker{color:var(--accent-ink); font-weight:600}
+b{font-weight:600}
+a{color:var(--blue)}
+code{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace; font-size:.9em; background:var(--surface-2); border:1px solid var(--line-soft); border-radius:4px; padding:1px 5px}
+.lead{color:var(--muted); font-size:14px}
+
+/* Карта шагов вверху — в виде «чипов» оглавления описания */
+.steps{display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 8px; padding:0; list-style:none}
+.steps li{margin:0}
+.steps a{
+  display:block; font:500 13px/1 "IBM Plex Mono",monospace; color:var(--muted); text-decoration:none;
+  border:1px solid var(--line); border-radius:6px; padding:9px 12px; background:var(--surface);
+}
+.steps a:hover{color:var(--ink); border-color:var(--accent)}
+.steps b{color:var(--accent-ink); margin-right:6px}
+
+/* Скриншоты: по клику — во весь размер */
+figure{margin:8px 0 24px}
+figure img{display:block; max-width:100%; height:auto; border:1px solid var(--line); border-radius:10px; background:var(--sunken); cursor:zoom-in}
+figure img:hover{border-color:var(--accent)}
+figcaption{font-size:13px; color:var(--muted); margin-top:8px}
+
+/* Врезки: оранжевая — к сведению, красная — где чаще всего ошибаются */
+.note,.warn{border-inline-start:2px solid var(--accent); background:var(--surface-2); border-radius:0 8px 8px 0; padding:14px 18px; margin:0 0 16px; font-size:15px; color:var(--ink-soft)}
+.warn{border-color:var(--bad); border-inline-start-width:3px; background:color-mix(in srgb, var(--bad) 14%, var(--surface))}
+.note b,.warn b{color:var(--ink)}
+
+/* Таблицы */
+.tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--surface); margin:0 0 16px}
+table{border-collapse:collapse; width:100%; font-size:14.5px}
+th,td{text-align:left; vertical-align:top; padding:11px 16px; border-bottom:1px solid var(--line-soft)}
+th{font:600 11px/1.4 "IBM Plex Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td.msg{font-family:"IBM Plex Mono",monospace; font-size:13px; width:34%}
+.dot{display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:8px; vertical-align:-1px}
+
+/* Просмотр скриншота во весь размер */
+.lightbox{position:fixed; inset:0; z-index:60; display:none; background:rgba(12,11,10,.94); padding:24px; cursor:zoom-out}
+.lightbox[data-open="1"]{display:grid; grid-template-rows:1fr auto; gap:14px; place-items:center}
+.lightbox img{max-width:100%; max-height:100%; object-fit:contain; border-radius:8px}
+.lightbox .cap{color:#cfc9c0; font-size:13.5px; text-align:center; max-width:70ch}
+</style>
+</head>
+<body>
+
+<header class="top">
+	<div class="top-in">
+		<div class="brand"><b>Packshoter</b><span id="brandsub">Physicl key</span></div>
+		<div class="langs" id="langs" role="group">
+			<button type="button" data-l="en">EN</button>
+			<button type="button" data-l="ru">RU</button>
+		</div>
+	</div>
+</header>
+
+<!-- ╔══════════════════════════════════ ENGLISH ══════════════════════════════════╗ -->
+<main data-lang="en">
+
+<h1>How to get your Physicl key for sending models from Packshoter</h1>
+<p class="lead">Updated 4 December 2026</p>
+
+<ul class="steps">
+	<li><a href="#step1"><b>1</b>Accept the invitation</a></li>
+	<li><a href="#step2"><b>2</b>Sign in to Atlas</a></li>
+	<li><a href="#step3"><b>3</b>Create a key</a></li>
+	<li><a href="#step4"><b>4</b>Paste the key into Packshoter</a></li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="need">What you need</h2>
+
+<p>The key is your personal password: by it, Physicl knows that the model was sent by you. Without a key, Packshoter can't send the model. You get the key once.</p>
+
+<ul>
+	<li><b>Your email that your manager knows.</b> The invitation comes to it. The same email is set on your models in Airtable. With a different email, Physicl won't find your models.</li>
+	<li><b>Packshoter in 3ds Max.</b></li>
+	<li><b>Your own Windows user account.</b> The key is stored under it. Two people must not work with one key.</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="step1">Step 1. Accept the Physicl invitation</h2>
+
+<p>You can sign in to Atlas only by invitation. Until the invitation is accepted, you can't sign in.</p>
+
+<ol>
+	<li>Find the email <b>“Invitation to join Physicl - Internal”</b> from <code>invitations@physicl.app</code>.</li>
+	<li>Not in your Inbox? Check the Spam and Promotions folders.</li>
+	<li>Open the email and click <b>Accept invitation</b>.</li>
+	<li>If Physicl asks you to confirm your email, confirm it.</li>
+	<li>No email anywhere? Write to us and tell us which email address it should come to.</li>
+</ol>
+
+<figure>
+	<img src="img/invitation.png" alt="The invitation email. Click Accept invitation.">
+	<figcaption>The invitation email. Click Accept invitation.</figcaption>
+</figure>
+
+<p class="note">The invitation is valid for 30 days. Expired? Write to us, and Physicl will send a new one.</p>
+
+<!-- ================================================================ -->
+<h2 id="step2">Step 2. Sign in to Atlas</h2>
+
+<p>Sign in with the same email the invitation came to. With a different email, Atlas won't recognize you.</p>
+
+<ol>
+	<li>Open <a href="https://physicl.app/airtable-key">physicl.app/airtable-key</a> in your browser. In Packshoter, the <b>Get a key</b> link in the key window leads there too (step 4).</li>
+	<li>Sign in: click <b>Continue with Google</b>, or enter your email and click <b>Continue</b>.</li>
+	<li>The <b>Airtable Files key</b> page opened — go to step 3.</li>
+</ol>
+
+<figure>
+	<img src="img/sign-in.png" alt="Signing in to Atlas: Google or email.">
+	<figcaption>Signing in to Atlas: Google or email.</figcaption>
+</figure>
+
+<p class="warn">Atlas says <b>“New sign-ups are currently restricted”</b> or <b>“Couldn't find your account”</b> — there is no accepted invitation for this email. Go back to step 1 and sign in with the email the invitation came to.</p>
+
+<figure>
+	<img src="img/sign-in-restricted.png" alt="This is how signing in without an accepted invitation looks.">
+	<figcaption>This is how signing in without an accepted invitation looks.</figcaption>
+</figure>
+
+<p class="warn">Atlas says <b>“Access restricted”</b> — you are signed in, but you have no permissions yet. Permissions are granted manually, and only after the invitation is accepted. Write us your email, and we'll ask Physicl.</p>
+
+<figure>
+	<img src="img/access-restricted.png" alt="Access restricted: signed in, no permissions. Write us your email.">
+	<figcaption>Access restricted: signed in, no permissions. Write us your email.</figcaption>
+</figure>
+
+<!-- ================================================================ -->
+<h2 id="step3">Step 3. Create a key and copy it</h2>
+
+<p>The key is shown <b>only once</b> — in the Key created window, right after you create it. Copy it right there.</p>
+
+<ol>
+	<li>You are on the <b>Airtable Files key</b> page. If not, choose <b>Airtable Keys</b> in the menu on the left. <b>API Keys</b> is the wrong item.</li>
+	<li>Click <b>+ Create key</b>.</li>
+	<li>In the <b>Create API key</b> window, enter the name <code>packshoter_upload</code> and click <b>Create</b>. Working on two computers? Make one key for each, for example <code>packshoter_upload_home</code>.</li>
+	<li>The <b>Key created</b> window opens. It shows your key — a long string that starts with <code>ak_</code>.</li>
+	<li>Click the copy button to the right of the key. The key is copied.</li>
+	<li>Only after that, click <b>Done</b>.</li>
+</ol>
+
+<figure>
+	<img src="img/airtable-keys.png" alt="On the left — Airtable Keys, on the right — the + Create key button.">
+	<figcaption>On the left — Airtable Keys, on the right — the + Create key button.</figcaption>
+</figure>
+
+<figure>
+	<img src="img/create-key.png" alt="The Create API key window: enter the name packshoter_upload and click Create.">
+	<figcaption>The window is called Create API key — that's correct. Enter the name <code>packshoter_upload</code> and click Create.</figcaption>
+</figure>
+
+<figure>
+	<img src="img/key-created.png" alt="The Key created window: copy the key with the button on the right, then click Done. The key in the picture is an example.">
+	<figcaption>The Key created window: copy the key with the button on the right, then click Done. The key in the picture is an example; yours will be different.</figcaption>
+</figure>
+
+<p class="warn"><b>After Done, you can't see the key anywhere again.</b> In the list on the page it is hidden with dots: <code>ak_••••••••</code> — you can't copy it from there. Didn't copy it in time? Create a new key.</p>
+
+<ul>
+	<li>Never send your key to anyone and never show it in screenshots. It's your personal password.</li>
+	<li>Lost the key? Create a new one, and disable the old one in Atlas (Revoke).</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="step4">Step 4. Paste the key into Packshoter</h2>
+
+<p>The key is ready when the key window says “Key works” and the person icon is grey.</p>
+
+<ol>
+	<li>Open Packshoter in 3ds Max.</li>
+	<li>Find the person icon (head and shoulders) on the right of the main window's title bar. While there is no key, it is red. The same icon is in the packing window (FINAL ARCHIVE), the error window and the Outliner.</li>
+	<li>Click the icon. The <b>PHYSICL API KEY</b> window opens. If a key is already saved there (Replace and Remove buttons), click <b>Replace</b>.</li>
+	<li>Paste the key into the field (Ctrl+V). You'll see dots instead of letters — that's expected.</li>
+	<li>Click <b>Save</b>. Packshoter checks the key with Physicl.</li>
+	<li>You see “Key works — checked” and a date — done.</li>
+</ol>
+
+<figure>
+	<img src="img/key-badge.png" alt="The person icon in the title bar of the Packshoter main window. Click it.">
+	<figcaption>The person icon in the title bar of the Packshoter main window. Click it.</figcaption>
+</figure>
+
+<figure>
+	<img src="img/key-window-empty.png" alt="The key window: paste the key into the field and click Save.">
+	<figcaption>The key window: paste the key into the field and click Save.</figcaption>
+</figure>
+
+<figure>
+	<img src="img/key-window.png" alt="The key is saved and works: Key works — checked and a date.">
+	<figcaption>The key is saved and works: “Key works — checked” and a date.</figcaption>
+</figure>
+
+<p>The icon colour shows the state of the key:</p>
+
+<div class="tablewrap"><table>
+	<tr><th>Colour</th><th>Meaning</th></tr>
+	<tr><td><span class="dot" style="background:#a0a0a0"></span>Grey</td><td>The key is saved and works</td></tr>
+	<tr><td><span class="dot" style="background:#ffaa00"></span>Orange</td><td>The key is saved, but Physicl couldn't be reached; the key isn't checked</td></tr>
+	<tr><td><span class="dot" style="background:#e81c1c"></span>Red</td><td>No key, or Physicl rejected it</td></tr>
+</table></div>
+
+<p class="note">Done. Now <b>FINAL ARCHIVE</b> with <b>Upload to Physicl</b> ticked will send the model to Physicl.</p>
+
+<!-- ================================================================ -->
+<h2 id="trouble">If something went wrong</h2>
+
+<p>Find the text you see in the table. Not there? Send us a screenshot without the key.</p>
+
+<div class="tablewrap"><table>
+	<tr><th>What you see</th><th>Where</th><th>What to do</th></tr>
+	<tr><td class="msg">New sign-ups are currently restricted.</td><td>Atlas, when signing in</td><td>There is no accepted invitation for this email. Find the email (<a href="#step1">step 1</a>) and sign in with the same address</td></tr>
+	<tr><td class="msg">Couldn't find your account</td><td>Atlas, when signing in</td><td>Same: the invitation isn't accepted, or you are signing in with a different email. Find the email (<a href="#step1">step 1</a>)</td></tr>
+	<tr><td class="msg">Access restricted</td><td>Atlas, keys page</td><td>No permissions yet. Write us your email</td></tr>
+	<tr><td class="msg">No Physicl key is saved. Enter your key to send the archive.</td><td>Packshoter, when you click FINAL ARCHIVE</td><td>No key is saved. Click OK — the key window opens. No key yet? Go through steps 1–3</td></tr>
+	<tr><td class="msg">The platform rejected this key. Copy it again or create a new one.</td><td>Packshoter, key window</td><td>The key was copied incompletely or with extra characters. Create a new key and copy it with the button in the Key created window (<a href="#step3">step 3</a>)</td></tr>
+	<tr><td class="msg">SKU not found, or not assigned to you.</td><td>Packshoter, when you click FINAL ARCHIVE</td><td>The key works, but the model wasn't found. Check that the scene file name matches the SKU in Airtable. It matches? Ask your manager to assign the model to you</td></tr>
+	<tr><td class="msg">The platform could not accept this upload. Write to Packshoter support.</td><td>Packshoter, when you click FINAL ARCHIVE, or the upload window</td><td>The cause is in Airtable or on the platform — for example, Airtable has two models with the same SKU. You can't fix it yourself. Write to Packshoter support and give the SKU</td></tr>
+	<tr><td class="msg">Key saved — couldn't reach the platform, not checked yet.</td><td>Packshoter, key window, orange icon</td><td>No connection to Physicl. Check your internet and click the icon again: the key will be checked again</td></tr>
+	<tr><td class="msg">Paste your key into the field first.</td><td>Packshoter, key window</td><td>The field is empty. Copy the key and paste it (Ctrl+V)</td></tr>
+</table></div>
+
+<figure>
+	<img src="img/no-key-warning.png" alt="No Physicl key is saved: no key is saved. Click OK — the key window opens.">
+	<figcaption>No Physicl key is saved: no key is saved. Click OK — the key window opens.</figcaption>
+</figure>
+
+<figure>
+	<img src="img/key-rejected.png" alt="The platform rejected this key: create a new key and copy it with the button in the Key created window.">
+	<figcaption>The platform rejected this key: create a new key and copy it with the button in the Key created window (<a href="#step3">step 3</a>).</figcaption>
+</figure>
+
+</main>
+
+<!-- ╔══════════════════════════════════ РУССКИЙ ══════════════════════════════════╗ -->
+<main data-lang="ru" hidden>
+
+<h1>Как получить ключ для отправки моделей из Packshoter</h1>
+<p class="lead">Обновлено 04.12.2026</p>
+
+<ul class="steps">
+	<li><a href="#ru-step1"><b>1</b>Принять приглашение</a></li>
+	<li><a href="#ru-step2"><b>2</b>Войти в Atlas</a></li>
+	<li><a href="#ru-step3"><b>3</b>Создать ключ</a></li>
+	<li><a href="#ru-step4"><b>4</b>Вставить ключ в Packshoter</a></li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="ru-need">Что понадобится</h2>
+
+<p>Ключ — это личный пароль, по которому Physicl узнаёт, что модель отправили именно вы. Без ключа Packshoter не отправит модель. Ключ получают один раз.</p>
+
+<ul>
+	<li><b>Ваша почта, которую знает менеджер.</b> На неё придёт приглашение. Эта же почта записана у ваших моделей в Airtable. С другой почтой Physicl не найдёт ваши модели.</li>
+	<li><b>Packshoter в 3ds Max.</b></li>
+	<li><b>Своя учётная запись Windows.</b> Ключ хранится под ней. Двум людям нельзя работать с одним ключом.</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="ru-step1">Шаг 1. Примите приглашение Physicl</h2>
+
+<p>Войти в Atlas можно только по приглашению. Пока приглашение не принято, войти не получится.</p>
+
+<ol>
+	<li>Найдите письмо <b>«Invitation to join Physicl - Internal»</b> от <code>invitations@physicl.app</code>.</li>
+	<li>Нет во «Входящих» — проверьте папки «Спам» и «Промоакции».</li>
+	<li>Откройте письмо и нажмите <b>Accept invitation</b>.</li>
+	<li>Если Physicl попросит подтвердить почту — подтвердите.</li>
+	<li>Письма нет нигде — напишите нам, на какую почту его ждать.</li>
+</ol>
+
+<figure>
+	<img src="img/invitation.png" alt="Письмо-приглашение. Нажмите Accept invitation.">
+	<figcaption>Письмо-приглашение. Нажмите Accept invitation.</figcaption>
+</figure>
+
+<p class="note">Приглашение действует 30 дней. Истекло — напишите нам, Physicl пришлёт новое.</p>
+
+<!-- ================================================================ -->
+<h2 id="ru-step2">Шаг 2. Войдите в Atlas</h2>
+
+<p>Входите той же почтой, на которую пришло приглашение. С другой почтой Atlas вас не узнает.</p>
+
+<ol>
+	<li>Откройте в браузере <a href="https://physicl.app/airtable-key">physicl.app/airtable-key</a>. В Packshoter туда же ведёт ссылка <b>Get a key</b> в окне ключа (шаг 4).</li>
+	<li>Войдите: нажмите <b>Continue with Google</b> или введите почту и нажмите <b>Continue</b>.</li>
+	<li>Открылась страница <b>Airtable Files key</b> — переходите к шагу 3.</li>
+</ol>
+
+<figure>
+	<img src="img/sign-in.png" alt="Вход в Atlas: Google или почта.">
+	<figcaption>Вход в Atlas: Google или почта.</figcaption>
+</figure>
+
+<p class="warn">Atlas пишет <b>«New sign-ups are currently restricted»</b> или <b>«Couldn't find your account»</b> — для этой почты нет принятого приглашения. Вернитесь к шагу 1 и входите той почтой, на которую пришло письмо.</p>
+
+<figure>
+	<img src="img/sign-in-restricted.png" alt="Так выглядит вход без принятого приглашения.">
+	<figcaption>Так выглядит вход без принятого приглашения.</figcaption>
+</figure>
+
+<p class="warn">Atlas пишет <b>«Access restricted»</b> — вход есть, но права ещё не выдали. Права выдают вручную, только после того как приглашение принято. Напишите нам свою почту, мы попросим Physicl.</p>
+
+<figure>
+	<img src="img/access-restricted.png" alt="Access restricted: вход есть, прав нет. Напишите нам свою почту.">
+	<figcaption>Access restricted: вход есть, прав нет. Напишите нам свою почту.</figcaption>
+</figure>
+
+<!-- ================================================================ -->
+<h2 id="ru-step3">Шаг 3. Создайте ключ и скопируйте его</h2>
+
+<p>Ключ показывается <b>только один раз</b> — в окне Key created, сразу после создания. Скопируйте его там же.</p>
+
+<ol>
+	<li>Вы на странице <b>Airtable Files key</b>. Если нет — выберите в меню слева <b>Airtable Keys</b>. Пункт <b>API Keys</b> не подходит.</li>
+	<li>Нажмите <b>+ Create key</b>.</li>
+	<li>В окне <b>Create API key</b> впишите имя <code>packshoter_upload</code> и нажмите <b>Create</b>. Работаете на двух компьютерах — сделайте по ключу на каждый, например <code>packshoter_upload_home</code>.</li>
+	<li>Откроется окно <b>Key created</b>. В нём ваш ключ — длинная строка, которая начинается с <code>ak_</code>.</li>
+	<li>Нажмите кнопку копирования справа от ключа. Ключ скопирован.</li>
+	<li>Только после этого нажмите <b>Done</b>.</li>
+</ol>
+
+<figure>
+	<img src="img/airtable-keys.png" alt="Слева — Airtable Keys, справа — кнопка + Create key.">
+	<figcaption>Слева — Airtable Keys, справа — кнопка + Create key.</figcaption>
+</figure>
+
+<figure>
+	<img src="img/create-key.png" alt="Окно Create API key: впишите имя packshoter_upload и нажмите Create.">
+	<figcaption>Окно называется Create API key — так и должно быть. Впишите имя <code>packshoter_upload</code> и нажмите Create.</figcaption>
+</figure>
+
+<figure>
+	<img src="img/key-created.png" alt="Окно Key created: скопируйте ключ кнопкой справа, потом нажмите Done. Ключ на картинке — пример.">
+	<figcaption>Окно Key created: скопируйте ключ кнопкой справа, потом нажмите Done. Ключ на картинке — пример, у вас будет свой.</figcaption>
+</figure>
+
+<p class="warn"><b>После Done ключ больше нигде не увидеть.</b> В списке на странице он скрыт точками: <code>ak_••••••••</code> — скопировать его оттуда нельзя. Не успели скопировать — создайте новый ключ.</p>
+
+<ul>
+	<li>Никому не пересылайте ключ и не показывайте его на скриншотах. Это ваш личный пароль.</li>
+	<li>Потеряли ключ — создайте новый, а старый отключите в Atlas (Revoke).</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="ru-step4">Шаг 4. Вставьте ключ в Packshoter</h2>
+
+<p>Ключ готов к работе, когда в окне ключа написано «Key works» и значок человечка серый.</p>
+
+<ol>
+	<li>Откройте Packshoter в 3ds Max.</li>
+	<li>Найдите значок человечка (голова и плечи) справа в заголовке главного окна. Пока ключа нет, он красный. Он же есть в окне упаковки (FINAL ARCHIVE), в окне ошибок и в Outliner.</li>
+	<li>Щёлкните значок. Откроется окно <b>PHYSICL API KEY</b>. Если в нём уже сохранён ключ (кнопки Replace и Remove) — нажмите <b>Replace</b>.</li>
+	<li>Вставьте ключ в поле (Ctrl+V). Вместо букв будут точки — так и должно быть.</li>
+	<li>Нажмите <b>Save</b>. Packshoter проверит ключ на Physicl.</li>
+	<li>Появилось «Key works — checked» и дата — готово.</li>
+</ol>
+
+<figure>
+	<img src="img/key-badge.png" alt="Значок человечка в заголовке главного окна Packshoter. Щёлкните по нему.">
+	<figcaption>Значок человечка в заголовке главного окна Packshoter. Щёлкните по нему.</figcaption>
+</figure>
+
+<figure>
+	<img src="img/key-window-empty.png" alt="Окно ключа: вставьте ключ в поле и нажмите Save.">
+	<figcaption>Окно ключа: вставьте ключ в поле и нажмите Save.</figcaption>
+</figure>
+
+<figure>
+	<img src="img/key-window.png" alt="Ключ сохранён и работает: Key works — checked и дата.">
+	<figcaption>Ключ сохранён и работает: «Key works — checked» и дата.</figcaption>
+</figure>
+
+<p>Цвет значка показывает, что с ключом:</p>
+
+<div class="tablewrap"><table>
+	<tr><th>Цвет</th><th>Что значит</th></tr>
+	<tr><td><span class="dot" style="background:#a0a0a0"></span>Серый</td><td>Ключ сохранён и работает</td></tr>
+	<tr><td><span class="dot" style="background:#ffaa00"></span>Оранжевый</td><td>Ключ сохранён, но до Physicl не достучались, ключ не проверен</td></tr>
+	<tr><td><span class="dot" style="background:#e81c1c"></span>Красный</td><td>Ключа нет, или Physicl его не принял</td></tr>
+</table></div>
+
+<p class="note">Готово. Теперь <b>FINAL ARCHIVE</b> с галкой <b>Upload to Physicl</b> отправит модель на Physicl.</p>
+
+<!-- ================================================================ -->
+<h2 id="ru-trouble">Если что-то не получилось</h2>
+
+<p>Найдите в таблице текст, который вы видите. Не нашли — пришлите нам скриншот без ключа.</p>
+
+<div class="tablewrap"><table>
+	<tr><th>Что вы видите</th><th>Где</th><th>Что делать</th></tr>
+	<tr><td class="msg">New sign-ups are currently restricted.</td><td>Atlas, при входе</td><td>Для этой почты нет принятого приглашения. Найдите письмо (<a href="#ru-step1">шаг 1</a>) и входите той же почтой</td></tr>
+	<tr><td class="msg">Couldn't find your account</td><td>Atlas, при входе</td><td>То же: приглашение не принято, или вы входите другой почтой. Найдите письмо (<a href="#ru-step1">шаг 1</a>)</td></tr>
+	<tr><td class="msg">Access restricted</td><td>Atlas, страница ключей</td><td>Права ещё не выдали. Напишите нам свою почту</td></tr>
+	<tr><td class="msg">No Physicl key is saved. Enter your key to send the archive.</td><td>Packshoter, при нажатии FINAL ARCHIVE</td><td>Ключ не сохранён. Нажмите OK — откроется окно ключа. Ключа ещё нет — пройдите шаги 1–3</td></tr>
+	<tr><td class="msg">The platform rejected this key. Copy it again or create a new one.</td><td>Packshoter, окно ключа</td><td>Ключ скопирован не целиком или с лишним. Создайте новый ключ и скопируйте его кнопкой в окне Key created (<a href="#ru-step3">шаг 3</a>)</td></tr>
+	<tr><td class="msg">SKU not found, or not assigned to you.</td><td>Packshoter, при нажатии FINAL ARCHIVE</td><td>Ключ работает, но модель не нашлась. Проверьте, что имя файла сцены совпадает с SKU в Airtable. Совпадает — попросите менеджера назначить модель на вас</td></tr>
+	<tr><td class="msg">The platform could not accept this upload. Write to Packshoter support.</td><td>Packshoter при нажатии FINAL ARCHIVE или окно отправки</td><td>Причина в Airtable или на платформе — например, в Airtable две модели с одним и тем же SKU. Сами вы это не исправите. Напишите в поддержку Packshoter и укажите SKU</td></tr>
+	<tr><td class="msg">Key saved — couldn't reach the platform, not checked yet.</td><td>Packshoter, окно ключа, значок оранжевый</td><td>Нет связи с Physicl. Проверьте интернет и щёлкните значок ещё раз: ключ проверится заново</td></tr>
+	<tr><td class="msg">Paste your key into the field first.</td><td>Packshoter, окно ключа</td><td>Поле пустое. Скопируйте ключ и вставьте его (Ctrl+V)</td></tr>
+</table></div>
+
+<figure>
+	<img src="img/no-key-warning.png" alt="No Physicl key is saved: ключ не сохранён. Нажмите OK — откроется окно ключа.">
+	<figcaption>No Physicl key is saved: ключ не сохранён. Нажмите OK — откроется окно ключа.</figcaption>
+</figure>
+
+<figure>
+	<img src="img/key-rejected.png" alt="The platform rejected this key: создайте новый ключ и скопируйте его кнопкой в окне Key created.">
+	<figcaption>The platform rejected this key: создайте новый ключ и скопируйте его кнопкой в окне Key created (<a href="#ru-step3">шаг 3</a>).</figcaption>
+</figure>
+
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+	<img id="lbimg" alt="">
+	<div class="cap" id="lbcap"></div>
+</div>
+
+<script>
+// ── Язык: английский по умолчанию; выбор запоминается под тем же именем, что в ../overview/,
+//    поэтому выбранный там русский действует и здесь. Французского здесь нет — тогда английский
+const TITLES = {
+	en: { title: "How to get your Physicl key for Packshoter", sub: "Physicl key" },
+	ru: { title: "Как получить ключ Physicl для Packshoter",   sub: "Ключ Physicl" }
+};
+
+function setLang(lang){
+	if (!TITLES[lang]) lang = "en";
+	document.querySelectorAll("main[data-lang]").forEach(m => { m.hidden = (m.dataset.lang !== lang); });
+	document.documentElement.lang = lang;
+	document.title = TITLES[lang].title;
+	document.getElementById("brandsub").textContent = TITLES[lang].sub;
+	document.querySelectorAll("#langs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
+	try { localStorage.setItem("pshtr-lang", lang); } catch (e) {}
+}
+
+document.getElementById("langs").addEventListener("click", e => {
+	const b = e.target.closest("button");
+	if (b) setLang(b.dataset.l);
+});
+
+let start = "en";
+try { const saved = localStorage.getItem("pshtr-lang"); if (TITLES[saved]) start = saved; } catch (e) {}
+setLang(start);
+
+// ── Скриншот по клику — во весь размер; клик в любом месте или Esc закрывает
+const LB = document.getElementById("lightbox"), LBIMG = document.getElementById("lbimg"), LBCAP = document.getElementById("lbcap");
+document.addEventListener("click", e => {
+	const img = e.target.closest("main figure img");
+	if (!img) return;
+	LBIMG.src = img.src; LBCAP.textContent = img.alt || "";
+	LB.setAttribute("data-open", "1");
+});
+function closeShot(){ LB.removeAttribute("data-open"); LBIMG.removeAttribute("src"); }
+LB.addEventListener("click", closeShot);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeShot(); });
+</script>
+</body>
+</html>
